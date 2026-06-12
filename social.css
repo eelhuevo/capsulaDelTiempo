@@ -1,0 +1,57 @@
+/* social.css - Estilo compatible con notification.css */
+.grid_amigos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding-top: 10px;
+}
+
+.tarjeta_amigo {
+    padding: 20px;
+    background: rgba(23, 42, 69, 0.3);
+    border: 1px solid rgba(0, 188, 255, 0.2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tarjeta_amigo:hover {
+    background: rgba(23, 42, 69, 0.5);
+    border-color: #00bcff;
+    transform: translateY(-5px);
+}
+
+.info_amigo {
+    cursor: pointer;
+    width: 100%;
+}
+
+.info_amigo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid #00bcff;
+    margin-bottom: 12px;
+    object-fit: cover;
+}
+
+.info_amigo h3 { margin: 5px 0; color: #fff; }
+.info_amigo p { color: #8892b0; font-size: 14px; margin-bottom: 15px; }
+
+.btn_eliminar {
+    background: transparent;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn_eliminar:hover {
+    background: #ef4444;
+    color: white;
+}

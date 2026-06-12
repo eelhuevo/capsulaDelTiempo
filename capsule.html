@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe+ - Detalle de la Cápsula</title>
+    <link rel="stylesheet" href="capsule.css">
+</head>
+<body>
+
+    <header class="encabezado_capsula">
+        <button class="btn_volver" onclick="volver()">⬅ Volver al Dashboard</button>
+        <h1>VISUALIZADOR DE CÁPSULA</h1>
+    </header>
+
+    <main class="contenedor_principal_capsula">
+        
+        <section class="tarjeta_informacion_capsula">
+            <h2 id="title">...</h2>
+            <p id="description" class="descripcion_texto">Cargando detalles de la cápsula del tiempo...</p>
+            
+            <div class="meta_datos_grid">
+                <p><strong>🎭 Emoción predominante:</strong> <span id="emotion">...</span></p>
+                <p><strong>👁️ Nivel de Privacidad:</strong> <span id="privacy">...</span></p>
+                <p><strong>📅 Fecha de Apertura:</strong> <span id="opening_date">...</span></p>
+            </div>
+            
+            <div id="contenedor_multimedia_detalle" style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);"></div>
+            
+        </section>
+
+        <section class="columnas_detalles_abajo">
+            
+            <div class="columna_panel">
+                <h3>🔮 PREDICCIONES DEL FUTURO</h3>
+                <div id="predictions" class="lista_predicciones"></div>
+                
+                <div class="formulario_prediccion_caja">
+                    <textarea id="prediction_text" placeholder="Escribe aquí una predicción sobre lo que pasará cuando se abra esta cápsula..."></textarea>
+                    <button class="btn_accion" onclick="crearPrediccion()">＋ Agregar Predicción</button>
+                </div>
+            </div>
+
+            <div class="columna_panel">
+                <h3>👥 COLABORADORES INVITADOS</h3>
+                <div id="collaborators" class="lista_colaboradores"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="capsule.js"></script>
+</body>
+</html>

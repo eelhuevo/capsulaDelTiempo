@@ -1,0 +1,1385 @@
+/* =========================================
+   FUTUREME+ — dashboard.css
+   ========================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at top, #0b1b2e, #050b14 70%);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 0; /* Cambiado a 0 para permitir el diseño full-width */
+    min-height: 100vh;
+}
+
+/* ---- CONTENEDOR PRINCIPAL ---- */
+.contenedor_dashboard {
+    display: flex;
+    flex-wrap: wrap; 
+    width: 100%;
+    max-width: 100%; 
+    min-height: 100vh; 
+    background: rgba(10, 25, 47, 0.85);
+    border-bottom: 1px solid rgba(0, 188, 255, 0.4); 
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 188, 255, 0.15);
+    overflow: visible;
+    align-content: flex-start; /* 🔥 CAMBIO: Forzar a que las filas se agrupen arriba sin dejar aire en medio */
+    align-items: stretch;      /* 🔥 CAMBIO: Hace que las 3 columnas tengan la misma altura */
+}
+
+/* ---- HEADER ---- */
+.encabezado_sistema { 
+    width: 100%; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px 25px;
+    background: rgba(15, 34, 56, 0.4);
+    border-bottom: 1px solid rgba(0, 188, 255, 0.2); 
+    margin-bottom: 0;          /* 🔥 CAMBIO: Eliminamos cualquier margen que empuje las columnas */
+    height: auto;              /* 🔥 CAMBIO: Nos aseguramos de que solo ocupe su contenido */
+}
+
+/* ---- COLUMNAS (AHORA SON 3) ---- */
+.columna_izquierda_buscar {
+    flex: 1; /* Columna proporcional para el buscador */
+    padding: 25px;
+    min-width: 250px;
+}
+
+.columna_creacion {
+    flex: 2; /* El centro mantiene el protagonismo */
+    padding: 25px;
+    min-width: 0;
+    border-left: 1px solid rgba(0, 188, 255, 0.2);
+}
+
+.columna_derecha {
+    flex: 1.2;
+    padding: 25px;
+    border-left: 1px solid rgba(0, 188, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.cuadro_bienvenida {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid #00bcff;
+    font-size: 12px;
+    color: #00bcff;
+    margin-bottom: 0; /* Removido margen para centrar verticalmente en el header */
+}
+
+h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #00bcff;
+    letter-spacing: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h3 {
+    font-size: 13px;
+    color: #8892b0;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---- BUSCADOR USUARIOS ---- */
+.seccion_buscar_usuarios {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+/* ---- FORMULARIO CREAR ---- */
+/* .seccion_crear_capsula {
+
+} */
+
+.form_label {
+    display: block;
+    font-size: 11px;
+    color: #8892b0;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#formulario_capsula input[type="text"],
+#formulario_capsula input[type="date"],
+#formulario_capsula textarea,
+#formulario_capsula select,
+#formulario_editar input[type="text"],
+#formulario_editar input[type="date"],
+#formulario_editar textarea,
+#formulario_editar select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 188, 255, 0.25);
+    background: #0f2238;
+    color: #fff;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#formulario_capsula input:focus,
+#formulario_capsula textarea:focus,
+#formulario_capsula select:focus,
+#formulario_editar input:focus,
+#formulario_editar textarea:focus,
+#formulario_editar select:focus {
+    border-color: #00bcff;
+    box-shadow: 0 0 8px rgba(0, 188, 255, 0.3);
+}
+
+#formulario_capsula textarea,
+#formulario_editar textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* ---- ADJUNTOS ---- */
+.grupo_adjuntos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.boton_adjunto {
+    padding: 9px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 188, 255, 0.5);
+    background: transparent;
+    color: #00bcff;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.2s, color 0.2s;
+}
+
+.boton_adjunto:hover {
+    background: #00bcff;
+    color: #050b14;
+}
+
+/* ---- DETALLES ---- */
+.detalles_capsula {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.bloque_visibilidad { flex: 1; }
+.bloque_emociones { flex: 2; }
+
+/* ---- EMOCIONES ---- */
+.cuadricula_emociones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 6px;
+}
+
+.btn_emocion {
+    padding: 7px 4px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-size: 11px;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.15s, border-color 0.15s;
+    font-weight: bold;
+}
+
+.btn_emocion:hover { transform: scale(1.05); }
+
+.btn_emocion.seleccionada {
+    border-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+.emotion_loading {
+    color: #8892b0;
+    font-size: 12px;
+    grid-column: 1 / -1;
+}
+
+/* ---- BOTONES GENERALES ---- */
+.botones_inferiores {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+    gap: 10px;
+}
+
+.boton_primario {
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background: #00bcff;
+    border: none;
+    color: #04101c;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.boton_primario:hover {
+    background: #009bd1;
+    transform: translateY(-1px);
+}
+
+.boton_secundario {
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    background: transparent;
+    border: 1px solid #00bcff;
+    color: #00bcff;
+    transition: background 0.2s;
+}
+
+.boton_secundario:hover { background: rgba(0, 188, 255, 0.12); }
+
+/* ---- PANEL DERECHO ---- */
+.bloque_perfil_usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(23, 42, 69, 0.4);
+    border-radius: 10px;
+}
+
+.avatar_simulado {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #172a45;
+    border: 1px solid #00bcff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.etiqueta_usuario { margin: 0; font-size: 11px; color: #8892b0; }
+.valor_usuario { margin: 0; font-weight: bold; font-size: 14px; }
+
+/* ---- NAVEGACIÓN ICONOS ---- */
+.iconos_navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iconos_navegacion button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+    padding: 4px;
+}
+
+/* .iconos_navegacion button:hover { transform: scale(1.2); } */
+
+.btn_nav_notif { position: relative; }
+
+.badge_notif {
+    position: absolute;
+    top: 0; right: 0;
+    background: #e53935;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+/* ---- DROPDOWN ENGRANAJE ---- */
+.dropdown_wrapper {
+    position: relative;
+}
+
+.dropdown_menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    background: #0a192f;
+    border: 1px solid rgba(0, 188, 255, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 200;
+    min-width: 160px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.dropdown_menu.abierto { display: block; }
+
+.dropdown_menu button {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+}
+
+.dropdown_menu button:hover { background: rgba(0, 188, 255, 0.15); }
+
+/* ---- PANEL NOTIFICACIONES ---- */
+.panel_notif {
+    background: #0a192f;
+    border: 1px solid rgba(0, 188, 255, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.panel_notif_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #00bcff;
+}
+
+.panel_notif_header button {
+    background: none;
+    border: none;
+    color: #8892b0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.item_notif {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 6px;
+    background: rgba(23, 42, 69, 0.5);
+    border-left: 3px solid #00bcff;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.item_notif.leida {
+    border-left-color: #4a5568;
+    opacity: 0.6;
+}
+
+.item_notif:hover { background: rgba(0, 188, 255, 0.1); }
+
+/* ---- FILTROS CÁPSULAS ---- */
+.filtros_capsulas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.buscador_wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.buscador_wrapper .icono_lupa {
+    position: absolute;
+    left: 10px;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.buscador_wrapper input {
+    width: 100%;
+    padding: 9px 12px 9px 32px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 188, 255, 0.25);
+    background: #0f2238;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.buscador_wrapper input:focus { border-color: #00bcff; }
+
+.filtro_fechas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: end;
+}
+
+.filtro_fechas label { font-size: 10px; color: #8892b0; margin-bottom: 3px; }
+
+.filtro_fechas input[type="date"] {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 188, 255, 0.25);
+    background: #0f2238;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+.filtro_fechas input[type="date"]:focus { border-color: #00bcff; }
+
+.btn_filtrar_fecha {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+/* ---- RESULTADOS BUSCADOR ---- */
+.resultados_dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #0a192f;
+    border: 1px solid rgba(0, 188, 255, 0.35);
+    border-radius: 8px;
+    z-index: 100;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.resultado_usuario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(0,188,255,0.1);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.resultado_usuario:last-child { border-bottom: none; }
+.resultado_usuario:hover { background: rgba(0,188,255,0.1); }
+
+.resultado_usuario .user_info strong { display: block; font-size: 13px; }
+.resultado_usuario .user_info span { font-size: 11px; color: #8892b0; }
+
+.resultado_usuario button {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #00bcff;
+    background: transparent;
+    color: #00bcff;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.15s;
+}
+
+.resultado_usuario button:hover { background: #00bcff; color: #04101c; }
+
+/* ---- SECCIÓN CÁPSULAS EXISTENTES ---- */
+.seccion_capsulas_existentes { flex: 1; }
+
+.lista_capsulas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.lista_capsulas::-webkit-scrollbar { width: 4px; }
+.lista_capsulas::-webkit-scrollbar-track { background: transparent; }
+.lista_capsulas::-webkit-scrollbar-thumb { background: rgba(0,188,255,0.3); border-radius: 4px; }
+
+.msg_vacio { color: #8892b0; font-size: 13px; margin: 8px 0; }
+
+/* ---- ITEM CÁPSULA ---- */
+.item_capsula {
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: rgba(23, 42, 69, 0.5);
+    border-left: 4px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+}
+
+.item_capsula:hover { background: rgba(0,188,255,0.08); }
+
+.capsula_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.capsula_titulo {
+    font-size: 14px;
+    font-weight: bold;
+    color: #e2e8f0;
+    flex: 1;
+    margin: 0 0 4px 0;
+    word-break: break-word;
+}
+
+.capsula_meta {
+    font-size: 11px;
+    color: #8892b0;
+    margin: 0;
+}
+
+.tag_emocion {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* ---- ACCIONES CÁPSULA ---- */
+.capsula_acciones {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.btn_accion {
+    background: none;
+    border: 1px solid rgba(0,188,255,0.3);
+    color: #8892b0;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1;
+}
+
+.btn_accion:hover { background: rgba(0,188,255,0.15); color: #fff; border-color: #00bcff; }
+.btn_accion.btn_eliminar:hover { background: rgba(229,57,53,0.2); border-color: #e53935; color: #e53935; }
+
+/* ---- MODAL ---- */
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    padding: 20px;
+}
+
+.modal_box {
+    background: #0a192f;
+    border: 1px solid rgba(0, 188, 255, 0.4);
+    border-radius: 12px;
+    padding: 22px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal_header h4 {
+    margin: 0;
+    color: #00bcff;
+    font-size: 16px;
+}
+
+.modal_header button {
+    background: none;
+    border: none;
+    color: #8892b0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.modal_header button:hover { color: #fff; }
+
+.modal_box input[type="text"],
+.modal_box input[type="date"],
+.modal_box textarea,
+.modal_box select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 188, 255, 0.25);
+    background: #0f2238;
+    color: #fff;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.modal_box input:focus,
+.modal_box textarea:focus,
+.modal_box select:focus { border-color: #00bcff; }
+
+.modal_box textarea { min-height: 70px; resize: vertical; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+    .contenedor_dashboard {
+        flex-direction: column;
+    }
+
+    .columna_izquierda_buscar,
+    .columna_creacion,
+    .columna_derecha {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid rgba(0, 188, 255, 0.2);
+        padding-top: 20px;
+    }
+    
+    .columna_izquierda_buscar {
+        border-top: none; /* La primera no necesita borde superior en móvil */
+    }
+
+    .grupo_adjuntos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detalles_capsula {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    body { padding: 0; }
+
+    h2 { font-size: 20px; }
+
+    .grupo_adjuntos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cuadricula_emociones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtro_fechas {
+        grid-template-columns: 1fr;
+    }
+
+    .capsula_acciones {
+        flex-wrap: wrap;
+    }
+
+    .modal_box { padding: 16px; }
+}
+
+/* =========================================
+   EMOCIONES ESTÁTICAS (NUEVO BLOQUE HTML)
+   ========================================= */
+
+/* Base ya existe (.btn_emocion), solo extendemos colores */
+
+.btn_emocion.happy {
+    background: #22c55e;
+}
+
+.btn_emocion.sad {
+    background: #3b82f6;
+}
+
+.btn_emocion.anxious {
+    background: #f59e0b;
+}
+
+.btn_emocion.conflicted {
+    background: #a855f7;
+}
+
+.btn_emocion.futures {
+    background: #06b6d4;
+}
+
+.btn_emocion.conflicted_red {
+    background: #ef4444;
+}
+
+.btn_emocion.songs {
+    background: #ec4899;
+}
+
+.btn_emocion.groves {
+    background: #10b981;
+}
+
+/* Botón "..." */
+.btn_emocion.mas {
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.4);
+    color: #8892b0;
+}
+
+/* Hover más consistente para TODOS */
+.btn_emocion:hover {
+    filter: brightness(1.15);
+}
+
+/* Estado seleccionado (mejorado visualmente) */
+.btn_emocion.seleccionada {
+    border: 2px solid #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0,188,255,0.35);
+}
+
+/* =========================================
+   FILTROS + BUSCADOR (UI MODERNA REAL)
+   ========================================= */
+
+.filtros_capsulas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================
+   BUSCADOR PRINCIPAL
+   ========================= */
+
+.buscador_wrapper {
+    position: relative;
+}
+
+.buscador_wrapper input {
+    width: 100%;
+    padding: 12px 14px 12px 38px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 188, 255, 0.25);
+    background: rgba(15, 34, 56, 0.6);
+    color: #fff;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+/* efecto glass + hover real */
+.buscador_wrapper input:hover {
+    border-color: rgba(0, 188, 255, 0.5);
+    background: rgba(15, 34, 56, 0.85);
+}
+
+/* focus tipo app moderna */
+.buscador_wrapper input:focus {
+    outline: none;
+    border-color: #00bcff;
+    box-shadow: 0 0 0 3px rgba(0, 188, 255, 0.15);
+    background: rgba(11, 27, 46, 0.9);
+}
+
+/* placeholder mejorado */
+.buscador_wrapper input::placeholder {
+    color: rgba(136, 146, 176, 0.6);
+}
+
+/* icono lupa integrado */
+.buscador_wrapper .icono_lupa {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #00bcff;
+    opacity: 0.8;
+}
+
+/* =========================
+   FILTRO FECHAS (ESTILO CARD INTERNO)
+   ========================= */
+
+.filtro_fechas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* labels más limpias */
+.filtro_fechas label {
+    font-size: 10px;
+    color: #8892b0;
+    letter-spacing: 0.5px;
+}
+
+/* inputs tipo “pill” moderno */
+.filtro_fechas input[type="date"] {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(0, 188, 255, 0.2);
+    background: rgba(15, 34, 56, 0.6);
+    color: #fff;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.filtro_fechas input[type="date"]:hover {
+    border-color: rgba(0, 188, 255, 0.4);
+}
+
+.filtro_fechas input[type="date"]:focus {
+    outline: none;
+    border-color: #00bcff;
+    box-shadow: 0 0 0 3px rgba(0, 188, 255, 0.12);
+}
+
+/* =========================
+   BOTONES (MODERNO, NO PLANO)
+   ========================= */
+
+.btn_filtrar_fecha {
+    grid-column: span 2;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 188, 255, 0.5);
+    background: rgba(0, 188, 255, 0.08);
+    color: #00bcff;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover con profundidad */
+.btn_filtrar_fecha:hover {
+    background: #00bcff;
+    color: #04101c;
+    transform: translateY(-1px);
+}
+
+/* botón limpiar con identidad propia */
+#btn_limpiar_fecha {
+    grid-column: span 2;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid rgba(229, 57, 53, 0.4);
+    background: rgba(229, 57, 53, 0.08);
+    color: #e53935;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#btn_limpiar_fecha:hover {
+    background: rgba(229, 57, 53, 0.25);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   COLORES DINÁMICOS PARA CÁPSULAS SEGÚN LA EMOCIÓN
+   ========================================================================== */
+
+/* Emoción 1: Feliz (Amarillo brillante) */
+.capsula-emocion-1 {
+    border-left: 5px solid #ffeb3b !important;
+    box-shadow: inset 5px 0 10px rgba(255, 235, 59, 0.05);
+}
+
+/* Emoción 2: Triste (Azul melancólico) */
+.capsula-emocion-2 {
+    border-left: 5px solid #2196f3 !important;
+    box-shadow: inset 5px 0 10px rgba(33, 150, 243, 0.05);
+}
+
+/* Emoción 3: Ansioso (Morado/Violeta) */
+.capsula-emocion-3 {
+    border-left: 5px solid #9c27b0 !important;
+    box-shadow: inset 5px 0 10px rgba(156, 39, 176, 0.05);
+}
+
+/* Emoción 4: Conflictivo (Naranja) */
+.capsula-emocion-4 {
+    border-left: 5px solid #ff9800 !important;
+    box-shadow: inset 5px 0 10px rgba(255, 152, 0, 0.05);
+}
+
+/* Emoción 5: Futuro (Celeste espacial) */
+.capsula-emocion-5 {
+    border-left: 5px solid #00e5ff !important;
+    box-shadow: inset 5px 0 10px rgba(0, 229, 255, 0.05);
+}
+
+/* Emoción 6: Preocupado (Rojo alarma) */
+.capsula-emocion-6 {
+    border-left: 5px solid #f44336 !important;
+    box-shadow: inset 5px 0 10px rgba(244, 67, 54, 0.05);
+}
+
+/* Emoción 7: Musical (Rosa neón) */
+.capsula-emocion-7 {
+    border-left: 5px solid #e91e63 !important;
+    box-shadow: inset 5px 0 10px rgba(233, 30, 99, 0.05);
+}
+
+/* Emoción 8: Calmado (Verde naturaleza) */
+.capsula-emocion-8 {
+    border-left: 5px solid #4caf50 !important;
+    box-shadow: inset 5px 0 10px rgba(76, 175, 80, 0.05);
+}
+
+/* ---- ESTRUCTURA DEL NAVBAR ---- */
+.navbar-global {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: #0a192f;
+    border-bottom: 2px solid rgba(0, 188, 255, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.navbar-logo h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #00bcff;
+    cursor: pointer;
+}
+
+/* ---- ENLACES EN ESCRITORIO (PC) ---- */
+.iconos_navegacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.iconos_navegacion a, 
+.iconos_navegacion button {
+    background: transparent;
+    border: none;
+    font-size: 18px; /* Ajuste del tamaño del emoji */
+    cursor: pointer;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Separación entre el emoji y tu texto */
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Estilo estilizado para tus palabras en PC */
+.iconos_navegacion a span, 
+.iconos_navegacion button span {
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.iconos_navegacion a:hover, 
+.iconos_navegacion button:hover {
+    color: #00bcff;
+    background: rgba(0, 188, 255, 0.08); /* Sutil fondo neón al pasar el mouse */
+}
+
+.iconos_navegacion a:hover span, 
+.iconos_navegacion button:hover span {
+    color: #00bcff;
+}
+
+/* Ocultar el botón hamburguesa en pantallas grandes */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    width: 100%;
+    height: 2px;
+    background-color: #00bcff;
+}
+
+/* Panel flotante de notificaciones */
+#panel_notifications {
+    position: absolute; 
+    top: 65px; 
+    right: 120px; 
+    width: 300px; 
+    background: #0a192f; 
+    border: 1px solid #00bcff; 
+    border-radius: 8px; 
+    z-index: 3000; 
+    padding: 12px; 
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+
+/* ==========================================================================
+   📱 MODO CELULAR (RESPONSIVO ABAJO DE 880px)
+   ========================================================================== */
+@media (max-width: 880px) {
+    .navbar-toggle {
+        display: flex; /* Aparecen las 3 líneas */
+    }
+
+    /* El menú ahora se oculta y se transforma en una lista desplegable */
+    .iconos_navegacion {
+        display: none; 
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0a192f;
+        padding: 20px;
+        border-bottom: 2px solid rgba(0,188,255,0.3);
+        gap: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Clase que activa tu JS al hacer clic en las líneas */
+    .iconos_navegacion.active {
+        display: flex;
+    }
+
+    .iconos_navegacion a, 
+    .iconos_navegacion button {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .dropdown_menu {
+        position: static !important;
+        width: 100% !important;
+        background: rgba(23, 42, 69, 0.4) !important;
+        margin-top: 5px;
+    }
+
+    #panel_notifications {
+        position: static !important;
+        width: 100% !important;
+    }
+}
+
+/* MENÚ DESPLEGABLE DEL ENGRANAJE */
+.engranaje-contenedor {
+    position: relative;
+}
+
+.dropdown-configuracion {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: #0a192f;
+    border: 1px solid #233554;
+    border-radius: 6px;
+    width: 160px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+    z-index: 1010;
+}
+
+.dropdown-configuracion.show {
+    display: block;
+}
+
+.dropdown-configuracion a {
+    display: block;
+    padding: 12px 15px;
+    color: #8892b0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.dropdown-configuracion a:hover {
+    background: rgba(0, 188, 255, 0.1);
+    color: #00bcff;
+}
+
+/* BOTÓN HAMBURGUESA PARA PANTALLAS MÓVILES */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    width: 100%;
+    height: 2px;
+    background-color: #00bcff;
+    transition: 0.3s;
+}
+
+/* BOTONES DE ACCIÓN DE LAS CÁPSULAS */
+.capsula-acciones-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: flex-end;
+}
+
+.btn-mini-accion {
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-mini-accion.edit {
+    background: rgba(0, 188, 255, 0.1);
+    color: #00bcff;
+    border: 1px solid #00bcff;
+}
+
+.btn-mini-accion.edit:hover {
+    background: #00bcff;
+    color: #0a192f;
+}
+
+.btn-mini-accion.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+.btn-mini-accion.delete:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* MODALES GLOBALES */
+.modal-dashboard-global {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 11, 20, 0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background: #0a192f;
+    border: 1px solid #00bcff;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-contenido h3 { margin-top: 0; color: #00bcff; }
+
+.modal-contenido input, .modal-contenido textarea, .modal-contenido select {
+    width: 100%;
+    margin-bottom: 12px;
+    background: #172a45;
+    border: 1px solid #233554;
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.modal-botones { display: flex; justify-content: flex-end; gap: 10px; }
+.btn-cancelar { background: #233554; color: #8892b0; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px;}
+.btn-guardar { background: #00bcff; color: #0a192f; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;}
+
+/* 📱 ADAPTACIÓN RESPONSIVA EN CASCADA COMPLETA */
+@media (max-width: 768px) {
+    .navbar-toggle { display: flex; }
+    
+    .navbar-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; left: 0; width: 100%;
+        background: #0a192f;
+        border-bottom: 2px solid rgba(0, 188, 255, 0.3);
+        padding: 20px; gap: 15px;
+    }
+    
+    .navbar-menu.active { display: flex; }
+    
+    .dropdown-configuracion {
+        position: static; width: 100%; box-shadow: none;
+        background: rgba(23, 42, 69, 0.5); margin-top: 10px;
+    }
+
+    /* Forzamos que la estructura flex o grid se organice verticalmente de forma correcta */
+    .contenedor_dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    /* Reordenamiento visual mediante la propiedad order */
+    .encabezado_sistema { order: 1; }
+    .columna_izquierda_buscar { order: 2; }
+    .columna_creacion { order: 3; }
+    .columna_derecha { order: 4; }
+}
+
+/* ==========================================================================
+   ⚙️ ESTILOS PARA EL DESPLEGABLE DEL ENGRANAJE (SETTINGS DROPDOWN)
+   ========================================================================== */
+
+/* Contenedor relativo del engranaje */
+.dropdown_wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* El botón del engranaje propiamente dicho */
+.dropdown_wrapper > button {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #ffffff;
+    padding: 0;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.dropdown_wrapper > button:hover {
+    transform: rotate(45px) scale(1.1); /* Un pequeño giro elegante al pasar el mouse */
+    color: #00bcff;
+}
+
+/* Menú desplegable flotante (Alineado con tus modales y el panel de notificaciones) */
+.dropdown_menu {
+    display: none; /* Tu JS lo cambia a 'block' o le añade '.show' */
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 180px;
+    background: #0a192f; /* Fondo oscuro idéntico a tu interfaz */
+    border: 1px solid #00bcff; /* Borde neón característico */
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7); /* Sombra profunda */
+    padding: 6px 0;
+    z-index: 4000;
+    overflow: hidden;
+    animation: dropdownFadeIn 0.2s ease-out;
+}
+
+/* Si tu JS usa la clase .show para mostrarlo, aseguramos que responda aquí */
+.dropdown_menu.show {
+    display: block !important;
+}
+
+/* Opciones individuales dentro del menú (Enlaces y Botones) */
+.dropdown_menu a, 
+.dropdown_menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Efecto Hover para las opciones normales (Como "Mi Perfil") */
+.dropdown_menu a:hover {
+    background: rgba(0, 188, 255, 0.15);
+    color: #00bcff;
+}
+
+/* Efecto Hover exclusivo para el botón de Cerrar Sesión (Rojo suave) */
+.dropdown_menu button#btn_logout:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+}
+
+/* Animación de aparición suave */
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#lista_adjuntos_espera, #lista_archivos_nuevos {
+    display: block !important;
+    visibility: visible !important;
+    min-height: 20px;
+    border: 1px dashed #00bcff; /* Borde temporal para ver dónde están */
+    padding: 10px;
+    margin-top: 10px;
+}

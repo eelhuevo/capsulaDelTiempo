@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe+ — Centro de Notificaciones</title>
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+<div class="contenedor_notificaciones_full">
+    <header class="encabezado_notif">
+        <div class="header_izquierda">
+            <button type="button" class="btn_volver_dashboard" onclick="window.location.href='dashboard.html'">
+                ⬅ Volver al Dashboard
+            </button>
+            <h2>CENTRO DE NOTIFICACIONES</h2>
+        </div>
+        <button type="button" id="btn_marcar_todas_leidas" class="btn_accion_notif">✓ Marcar todas como leídas</button>
+    </header>
+
+    <main class="bloque_notificaciones_principal">
+        <div class="filtros_notif_pestanas">
+            <button class="tab_notif activa" data-filtro="todas">Todas</button>
+            <button class="tab_notif" data-filtro="capsulas">⏳ Cápsulas & Colaboraciones</button>
+            <button class="tab_notif" data-filtro="social">👥 Amigos & Predicciones</button>
+        </div>
+
+        <section id="lista_notificaciones_completa" class="bandeja_notificaciones"></section>
+    </main>
+</div>
+
+<script src="notification.js"></script>
+</body>
+</html>

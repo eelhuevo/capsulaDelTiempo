@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe+ Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+
+
+<div class="contenedor_dashboard">
+
+
+    <nav class="navbar-global">
+    <div class="navbar-logo">
+        <h2 onclick="window.location.href='dashboard.html'">FUTUREME+</h2>
+    </div>
+
+    <button class="navbar-toggle" id="navbar_toggle" type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="iconos_navegacion" id="navbar_menu">
+        <a href="dashboard.html" title="Inicio">
+            🏠 <span>Inicio</span>
+        </a>
+        
+        <a href="social.html" title="Comunidad">
+            👥 <span>Amigos</span>
+        </a>
+        
+        <button type="button" id="btn_notificaciones" title="Notificaciones" style="position: relative;">
+            🔔 <span>Notificaciones</span>
+        </button>
+
+        <div id="panel_notifications" style="display: none;"></div>
+        
+        <div class="dropdown_wrapper">
+            <button type="button" id="btn_configuracion" title="Configuración">
+                ⚙️ <span>Configuración</span>
+            </button>
+            <div class="dropdown_menu" id="dropdown_configuracion">
+                <a href="#" id="opcion_mi_perfil">Mi Perfil</a>
+                <button type="button" id="btn_logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="columna_izquierda_buscar">
+        <section class="seccion_buscar_usuarios">
+            <h3>BUSCAR USUARIOS</h3>
+            <div class="buscador_wrapper">
+                <span class="icono_lupa">🔍</span>
+                <input type="text" id="buscar_usuario" placeholder="Buscar por @username..." autocomplete="off">
+            </div>
+            <div id="resultados_usuarios" class="resultados_dropdown"></div>
+        </section>
+    </div>
+
+    <div class="columna_creacion">
+        <section class="seccion_crear_capsula">
+            <h3>CREAR CÁPSULA DEL TIEMPO</h3>
+            <form id="formulario_capsula">
+                <input type="text" id="title" placeholder="Nombre de la Cápsula" required autocomplete="off">
+                <textarea id="description" placeholder="Descripción"></textarea>
+
+                <label class="form_label">Fecha de Apertura</label>
+                <input type="date" id="opening_date" required>
+
+                <div class="grupo_adjuntos">
+                    <button type="button" class="boton_adjunto" onclick="seleccionarMultimedia('image/*')">📷 Imágenes</button>
+                    <button type="button" class="boton_adjunto" onclick="seleccionarMultimedia('video/*')">🎥 Videos</button>
+                    <button type="button" class="boton_adjunto" onclick="seleccionarMultimedia('text/plain,application/pdf')">✉️ Cartas</button>
+                    <button type="button" class="boton_adjunto" onclick="seleccionarMultimedia('audio/*')">🎙️ Audio</button>
+                </div>
+
+                <input type="file" id="input_multimedia_oculto" style="display: none;" multiple>
+                <div id="archivos_servidor_edicion" style="margin-top: 5px;"></div>
+                <div id="lista_adjuntos_espera" style="font-size: 12px; color: #00bcff; margin-bottom: 12px; font-style: italic;"></div>
+
+                <div class="detalles_capsula">
+                    <div class="bloque_visibilidad">
+                        <label class="form_label">Visibilidad</label>
+                        <select id="privacy_id">
+                            <option value="1">Personal</option>
+                            <option value="2">Público</option>
+                            <option value="3">Amigos</option>
+                        </select>
+                    </div>
+
+                    <div class="bloque_emociones">
+                        <label>SELECCIÓN DE EMOCIONES</label>
+                        <div class="cuadricula_emociones">
+                            <button type="button" class="btn_emocion happy" data-emotion="1">Feliz</button>
+                            <button type="button" class="btn_emocion sad" data-emotion="2">Triste</button>
+                            <button type="button" class="btn_emocion anxious" data-emotion="3">Ansioso</button>
+                            <button type="button" class="btn_emocion conflicted" data-emotion="4">Conflictivo</button>
+                            <button type="button" class="btn_emocion futures" data-emotion="5">Futuro</button>
+                            <button type="button" class="btn_emocion conflicted_red" data-emotion="6">Preocupado</button>
+                            <button type="button" class="btn_emocion songs" data-emotion="7">Musical</button>
+                            <button type="button" class="btn_emocion groves" data-emotion="8">Calmado</button>
+                            <button type="button" class="btn_emocion mas">...</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="botones_inferiores">
+                    <button type="submit" class="boton_primario" style="width:100%;">＋ Crear Cápsula</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <aside class="columna_derecha">
+        <div class="bloque_perfil_usuario">
+            <div class="avatar_simulado" id="avatar_usuario"></div>
+            <div>
+                <p class="etiqueta_usuario">Usuario:</p>
+                <p class="valor_usuario" id="nombre_usuario_sidebar">...</p>
+            </div>
+        </div>
+
+        <div class="filtros_capsulas">
+            <div class="buscador_wrapper">
+                <span class="icono_lupa">🔍</span>
+                <input type="text" id="filtro_nombre" placeholder="Buscar cápsula...">
+            </div>
+
+            <div class="filtro_fechas">
+                <div>
+                    <label class="form_label">Desde</label>
+                    <input type="date" id="fecha_inicio">
+                </div>
+                <div>
+                    <label class="form_label">Hasta</label>
+                    <input type="date" id="fecha_fin">
+                </div>
+            </div>
+
+            <button type="button" id="btn_filtrar_fecha" class="btn_filtrar_fecha">Filtrar por Fecha</button>
+            <button type="button" id="btn_limpiar_fecha">✕ Limpiar Filtros</button>
+        </div>
+
+        <section>
+            <h3>MIS CÁPSULAS</h3>
+            <div id="contenedor_lista_capsulas"></div>
+        </section>
+    </aside>
+</div>
+
+<div id="modal_editar_perfil" class="modal-dashboard-global">
+    <div class="modal-contenido">
+        <h3>Editar Datos Personales</h3>
+        <form id="form_editar_perfil">
+            <input type="text" id="edit_name" placeholder="Nombre" required>
+            <input type="text" id="edit_last_name" placeholder="Apellido">
+            <input type="text" id="edit_phone" placeholder="Teléfono">
+            <select id="edit_gender">
+                <option value="No especificado">No especificado</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+            </select>
+            <input type="text" id="edit_photo" placeholder="URL Foto de Perfil">
+            <div class="modal-botones">
+                <button type="button" class="btn-cancelar" onclick="cerrarModal('modal_editar_perfil')">Cancelar</button>
+                <button type="submit" class="btn-guardar">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

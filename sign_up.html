@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe - Registro</title>
+
+    <link rel="stylesheet" href="sign_up.css">
+</head>
+
+<body>
+
+<div class="contenedor_registro">
+
+    <h2>SIGN UP</h2>
+
+    <form id="formulario_registro">
+
+        <div class="grupo_campo">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="grupo_campo">
+            <label for="last_name">Apellido</label>
+            <input type="text" id="last_name" name="last_name">
+        </div>
+
+        <div class="grupo_campo">
+            <label for="username">Nombre de Usuario</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="grupo_campo">
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="grupo_campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="grupo_campo">
+            <label for="password_confirmation">Confirmar Contraseña</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" required>
+        </div>
+
+        <div class="grupo_campo">
+            <label for="phone">Celular</label>
+            <input type="text" id="phone" name="phone">
+        </div>
+
+        <div class="grupo_genero">
+            <label>Género:</label>
+
+            <div class="opciones_genero">
+                <label>
+                    <input type="radio" name="gender" value="M" checked>
+                    Masculino
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="F">
+                    Femenino
+                </label>
+            </div>
+        </div>
+
+        <div class="acciones_registro">
+            <button type="button" id="boton_volver" class="boton_secundario">Volver</button>
+            <button type="submit" class="boton_primario">Registrar</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script src="sign_up.js"></script>
+
+</body>
+</html>

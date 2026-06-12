@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe+ - Perfil de Usuario</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+    <header class="encabezado_perfil">
+        <button class="btn_volver" onclick="volver()">⬅ Volver al Dashboard</button>
+        <h1>PERFIL DE USUARIO</h1>
+    </header>
+
+    <main class="contenedor_principal_perfil">
+        
+        <section class="tarjeta_usuario_completa">
+            <div class="avatar_grande" id="avatar_usuario"></div>
+            <div class="info_texto_usuario">
+                <h2 id="username">@...</h2>
+                <div class="detalles_grid">
+                    <p><strong>Nombre completo:</strong> <span id="full_name">...</span></p>
+                    <p><strong>Correo electrónico:</strong> <span id="email">...</span></p>
+                    <p><strong>Teléfono:</strong> <span id="phone">...</span></p>
+                    <p><strong>Género:</strong> <span id="gender">...</span></p>
+                </div>
+                <div class="perfil-acciones">
+                    <button id="btn-agregar-amigo" class="btn-primary">
+                        Agregar Amigo
+                    </button>
+                    <button id="btn-eliminar-amigo" onclick="alert('Funcionalidad de eliminar en camino...')" class="btn-danger" style="display:none;">
+                        Eliminar Amigo
+                    </button>
+                    <button id="btn-invitar-capsula" class="btn-secondary" style="display:none;">
+                        Invitar a Cápsula
+                    </button>
+                </div>
+                
+            </div>
+        </section>
+
+        <button id="btn_editar_perfil" style="display:none;" onclick="abrirModalEdicion()">✏️ Editar Perfil</button>
+
+        <div id="modal_edicion" style="display:none;">
+            <form id="form_editar_perfil">
+                <input type="file" id="input_foto" accept="image/*">
+                <input type="text" id="edit_name" placeholder="Nombre">
+                <input type="text" id="edit_last_name" placeholder="Apellido">
+                <input type="text" id="edit_phone" placeholder="Teléfono">
+                <button type="submit">Guardar Cambios</button>
+                <button type="button" onclick="ocultarModalEdicion()">Cancelar</button>
+            </form>
+        </div>
+
+        <div id="modal-invitacion" class="modal-fondo" style="display:none;">
+            <div class="modal-cuerpo">
+                <h3>Invitar a Cápsula</h3>
+                <select id="select-mis-capsulas" class="input-estilo"></select>
+                <div class="botones-acciones">
+                    <button class="btn-accion btn-aceptar" onclick="enviarInvitacion()">Enviar Invitación</button>
+                    <button class="btn-accion btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="seccion_listados_capsulas">
+            
+            <div class="bloque_columna_capsula">
+                <h3>🌍 CÁPSULAS PÚBLICAS</h3>
+                <div id="public_capsules" class="lista_vacia"></div>
+            </div>
+
+            <div class="bloque_columna_capsula">
+                <h3>👥 CÁPSULAS DE AMIGOS</h3>
+                <div id="friends_capsules" class="lista_vacia"></div>
+            </div>
+
+            <div class="bloque_columna_capsula">
+                <h3>🔒 CÁPSULAS PRIVADAS / PERSONALES</h3>
+                <div id="private_capsules" class="lista_vacia"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="profile.js" defer></script>
+</body>
+</html>
